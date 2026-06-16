@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vue 3: Основы компонентов</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="container">
+      <h1>🧩 Основы компонентов Vue 3</h1>
+
+      <!-- ЗАДАНИЕ 1: Компонент профиля GitHub -->
+      <section class="task-section">
+        <h2>📌 Задание 1: GitHub User Profile</h2>
+        <p class="hint">Введите имя пользователя и нажмите "Загрузить", чтобы отобразить профиль.</p>
+
+        <!-- Использование компонента GitHubUser -->
+        <github-user :username="username" @fetch-user="fetchUser" />
+        
+        <!-- Отображение загруженных данных профиля -->
+        <div v-if="userData" class="profile-card">
+          <img :src="userData.avatar_url" alt="Avatar" class="avatar" />
+          <div class="user-info">
+            <h3>{{ userData.name || userData.login }}</h3>
+            <p>👤 Логин: {{ userData.login }}</p>
+            <p>📁 Репозиториев: {{ userData.public_repos }}</p>
+            <p>👥 Подписчиков: {{ userData.followers }}</p>
+            <a :href="userData.html_url" target="_blank" class="btn-link">Открыть профиль</a>
+          </div>
+        </div>
+        <p v-else-if="errorMessage" class="error-message">{{ errorMessage }}</p>
+        <p v-else class="info-message">Введите имя пользователя и нажмите "Загрузить".</p>
+      </section>
+
+      <hr />
+
+      <!-- ЗАДАНИЕ 2: Компонент Notification Message -->
+      <section class="task-section">
+        <h2>📌 Задание 2: Notification Message</h2>
+        <p class="hint">Нажмите на кнопку, чтобы показать уведомление. Оно автоматически закроется через 3 секунды.</p>
+
+        <!-- Использование компонента Notification -->
+        <notification-message 
+          v-if="showNotification"
+          :message="notificationMessage"
+          :type="notificationType"
+          @close="closeNotification"
+        />
+        
+        <div class="buttons-group">
+          <button @click="triggerNotification('success')" class="btn btn-success">✅ Успех</button>
+          <button @click="triggerNotification('warning')" class="btn btn-warning">⚠️ Предупреждение</button>
+          <button @click="triggerNotification('error')" class="btn btn-error">❌ Ошибка</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Подключение Vue.js -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <!-- Подключение основного файла с логикой приложения и компонентами -->
+  <script src="main.js"></script>
+</body>
+</html>

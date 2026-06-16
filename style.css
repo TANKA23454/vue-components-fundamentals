@@ -1,0 +1,248 @@
+/* Общие стили */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: #f4f7fb;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.container {
+  max-width: 750px;
+  width: 100%;
+  background: white;
+  border-radius: 24px;
+  padding: 30px 35px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+hr {
+  margin: 35px 0;
+  border: 0;
+  border-top: 1px solid #eaeef2;
+}
+
+.task-section {
+  margin-bottom: 20px;
+}
+
+.task-section h2 {
+  font-size: 20px;
+  font-weight: 500;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.hint {
+  font-size: 14px;
+  color: #6c7a89;
+  margin-bottom: 20px;
+}
+
+/* ---- GitHubUser Component Styles ---- */
+.search-area {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.search-area input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #dce1e6;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: border-color 0.2s;
+}
+
+.search-area input:focus {
+  outline: none;
+  border-color: #4a6cf7;
+}
+
+.search-area button {
+  padding: 12px 24px;
+  background: #4a6cf7;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-area button:hover:not(:disabled) {
+  background: #3a5cd9;
+}
+
+.search-area button:disabled {
+  background: #b0b0b0;
+  cursor: default;
+}
+
+/* Профиль пользователя */
+.profile-card {
+  display: flex;
+  gap: 24px;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 16px;
+  border: 1px solid #eaeef2;
+  margin-top: 10px;
+  align-items: flex-start;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.user-info h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 6px;
+}
+
+.user-info p {
+  font-size: 14px;
+  color: #3d4a5a;
+  margin: 4px 0;
+}
+
+.btn-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 16px;
+  background: #4a6cf7;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.btn-link:hover {
+  background: #3a5cd9;
+}
+
+.error-message {
+  color: #dc3545;
+  background: #ffe6e8;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.info-message {
+  color: #6c7a89;
+  margin-top: 10px;
+}
+
+/* ---- Notification Component Styles ---- */
+.notification {
+  position: relative;
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.notification.success {
+  background: #28a745;
+}
+
+.notification.warning {
+  background: #ffc107;
+  color: #212529;
+}
+
+.notification.error {
+  background: #dc3545;
+}
+
+.notification-message {
+  flex: 1;
+  font-size: 16px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 24px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+  padding: 0 4px;
+}
+
+.close-btn:hover {
+  opacity: 1;
+}
+
+.buttons-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-success {
+  background: #28a745;
+}
+.btn-success:hover {
+  background: #218838;
+}
+
+.btn-warning {
+  background: #ffc107;
+  color: #212529;
+}
+.btn-warning:hover {
+  background: #e0a800;
+}
+
+.btn-error {
+  background: #dc3545;
+}
+.btn-error:hover {
+  background: #c82333;
+}
